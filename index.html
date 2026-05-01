@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagalingin ka po💖😚</title>
+
+<style>
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(160deg, #ff9a9e, #fad0c4);
+  font-family: Arial;
+}
+
+.container {
+  background: rgba(255,255,255,0.7);
+  padding: 20px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+#lyrics {
+  margin-top: 15px;
+  text-align: left;
+  white-space: pre-line;
+  min-height: 120px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+}
+
+.cursor {
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎧 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h2> 💖😚</h2>
+  <h2>🎶 Lyrics Player</h2>
+  <button onclick="startLyrics()">Play</button>
+  <div id="lyrics"></div>
+</div>
+
+<script>
+
+// 🎵 LYRICS
+const lines = [
+  ["I'll imagine", 60],
+  ["We fell in love", 60],
+  ["I'll nap under moonlight", 50],
+  ["Skies with you", 50],
+  ["I think I'll", 45],
+  ["Picture us, you with the waves", 55],
+  ["The ocean color", 50],
+  ["On your face", 50],
+  ["I'll leave my heart with you, Air", 60],
+  ["So let me fly with you", 70],
+  ["Will you be forever with me?! 💖", 65]
+];
+
+// ⏱ delays
+const delays = [
+  400,500,600,500,400,700,600,500,700,800,1000
+];
+
+async function startLyrics() {
+  const box = document.getElementById("lyrics");
+  const music = document.getElementById("bgMusic");
+
+  box.innerHTML = "";
+
+  // 🎧 START MUSIC
+  music.currentTime = 0;
+  music.volume = 0.5;
+  music.play().catch(() => {
+    console.log("Click needed for audio play");
+  });
+
+  await sleep(5300);
+
+  for (let i = 0; i < lines.length; i++) {
+    await typeLine(lines[i][0], lines[i][1]);
+    await sleep(delays[i]);
+    box.innerHTML += "\n";
+  }
+}
+
+// ✏ TYPE EFFECT
+function typeLine(text, speed) {
+  return new Promise(resolve => {
+    let i = 0;
+    const box = document.getElementById("lyrics");
+
+    function type() {
+      if (i < text.length) {
+        box.innerHTML =
+          box.innerHTML.replace('<span class="cursor">▌</span>', '') +
+          text[i] +
+          '<span class="cursor">▌</span>';
+
+        i++;
+        setTimeout(type, speed);
+      } else {
+        box.innerHTML = box.innerHTML.replace('<span class="cursor">▌</span>', '');
+        resolve();
+      }
+    }
+
+    type();
+  });
+}
+
+// ⏳ sleep
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+</script>
+
+</body>
+</html>
